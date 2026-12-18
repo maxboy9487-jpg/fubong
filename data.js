@@ -2656,6 +2656,17 @@ window.parsedMarketData.push({
     isStatic: true, isUS: true 
 });
 
+window.parsedMarketData.push({ 
+    symbol: 'TROO', name: '盟軍集團', price: 4.200, change: 0.00, prevClose: 4.200, 
+    open: 4.200, high: 4.200, low: 4.200, volume: 0, volumeStr: '0', turnoverAmount: '0', 
+    marketCap: '--', totalShares: '--', circulatingShares: '--', circulatingValue: '--',
+    peTTM: '--', peStatic: '--', pb: '--', peDynamic: '--',
+    turnoverRateStr: '--', bidRatio: '--', volumeRatio: '--', avgPriceStr: '4.200', amplitudeStr: '0.00%',
+    high52: 4.200, low52: 4.200, historyHigh: 4.200, historyLow: 4.200, lotSize: '1股', lotSizeVal: 1,
+    beta: 1.0, divYieldTTM: '--', divYieldLFY: '--', divYieldRateTTM: '--', divYieldRateLFY: '--',
+    isStatic: true, isUS: true 
+});
+
 
 
 
