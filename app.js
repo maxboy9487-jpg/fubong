@@ -436,12 +436,13 @@ function processOrderExecution(order, execPrice) {
     let totalProceeds = twdValue - fee - tax;
     order.fee = fee; order.tax = tax;
 
-    let __y = "2026";
-    let __m = "04";
-    let __d = "23";
-    let __h = "14";
-    let __min = "58";
-    let __s = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+    let __now = new Date();
+    let __y = String(__now.getFullYear());
+    let __m = String(__now.getMonth() + 1).padStart(2, '0');
+    let __d = String(__now.getDate()).padStart(2, '0');
+    let __h = String(__now.getHours()).padStart(2, '0');
+    let __min = String(__now.getMinutes()).padStart(2, '0');
+    let __s = String(__now.getSeconds()).padStart(2, '0');
     let fullTimeStr = `${__y}/${__m}/${__d} ${__h}:${__min}:${__s}`;
 
     // Find corresponding position based on marginType
@@ -575,10 +576,10 @@ function submitOrder(tradeParams, isTriggeredBySmart = false) {
     }
 
     const now = new Date();
-    const realDate = now.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    const realDate = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
     const h = String(now.getHours()).padStart(2, '0');
     const m = String(now.getMinutes()).padStart(2, '0');
-    const s = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
     const realTime = `${h}:${m}:${s}`;
     const orderTimeStr = `${realDate} ${realTime}`;
 
@@ -2625,9 +2626,6 @@ function getPortfolioTabContent() {
                         <div style="display:flex; flex-direction:column; border-bottom: 1px solid #222;">
                             <div style="display:flex; align-items:stretch; padding: 9px 0; cursor:pointer;" onclick="window.toggleTradeExpand(${h.id})">
                                 <div style="flex:1.6; display:flex; align-items:center; gap:6px; text-align:left; padding-left:8px; min-width: 0;">
-                                    <div style="background-color: #555; color: white; width: 36px; padding: 8px 0; border-radius: 4px; font-weight: bold; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; flex-shrink:0; font-size: 0.8rem; margin-right: 4px;" onclick="event.stopPropagation(); deleteHistory(${h.id})">
-                                        <div>刪</div><div>除</div>
-                                    </div>
                                     <div style="display:flex; flex-direction:column; gap:3px; min-width: 0; justify-content:center;">
                                         <div style="font-weight:bold; font-size:0.9rem; color:#fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${h.name}</div>
                                         <div style="display:flex; align-items:center; gap:4px;">
