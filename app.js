@@ -1331,7 +1331,7 @@ function renderSelectionPage() {
     let stocks = state.marketData.filter(s => !s.isIndex);
 
     if (q) {
-        stocks = stocks.filter(s => s.symbol.includes(q) || s.name.toLowerCase().includes(q) || (s.sector && s.sector.includes(q)) || (s.tags && s.tags.some(t => t.includes(q))));
+        stocks = stocks.filter(s => s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || (s.sector && s.sector.toLowerCase().includes(q)) || (s.tags && s.tags.some(t => t.toLowerCase().includes(q))));
     } else {
         stocks = stocks.slice(0, 30); // Top 30 default
     }
